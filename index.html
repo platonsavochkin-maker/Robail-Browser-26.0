@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="SJxXPXX27YqzynolbpypbrIE3wuo7xq0K2i2AbrlwLI" />
+    <meta name="yandex-verification" content="b858af55767c2042" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robile Browser</title>
+    <meta name="description" content="Robile Browser v26.0 with intelligent Astra AI v14.0 assistant, live web proxy, YouTube Turbo, and Robile Shield security." />
+    <meta property="og:title" content="Robile Browser" />
+    <meta property="og:description" content="Robile Browser v26.0 with intelligent Astra AI v14.0 assistant, live web proxy, YouTube Turbo, and Robile Shield security." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#38bdf8" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Robile" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/Screenshot_2026-11-12_181325_7784fab7.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/Screenshot_2026-11-12_181325_7784fab7.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+    <script>
+      // Suppress Vite HMR WebSocket connection errors as per environment constraints
+      window.addEventListener('error', function (event) {
+        if (
+          event &&
+          (event.message?.includes('WebSocket') ||
+            event.message?.includes('createWebSocketModuleRunnerTransport') ||
+            event.filename?.includes('@vite/client'))
+        ) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      });
+      window.addEventListener('unhandledrejection', function (event) {
+        if (
+          event &&
+          (String(event.reason).includes('WebSocket') ||
+            String(event.reason?.stack).includes('@vite/client') ||
+            String(event.reason?.message).includes('createWebSocketModuleRunnerTransport'))
+        ) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
